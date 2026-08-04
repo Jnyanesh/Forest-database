@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Conservation Activities</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'conservation_activity_add' %}" class="btn btn-success mb-3">Add Activity</a>
+    <a href="{% url 'main_home' %}" class="btn btn-secondary mb-3">Back to Home</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th style="width: 20%;">Title</th>
+                <th style="width: 45%;">Description</th>
+                <th style="width: 20%;">Conservation Status</th>
+                <th style="width: 15%;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for activity in activities %}
+            <tr>
+                <td style="white-space: normal;">{{ activity.activity_name }}</td>
+                <td>
+                    <div style="max-height: 60px; overflow-y: auto; white-space: normal;">
+                        {{ activity.description }}
+                    </div>
+                </td>
+                <td>{{ activity.conservation_status }}</td>
+                <td>
+                    <a href="{% url 'conservation_activity_edit' activity.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'conservation_activity_delete' activity.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No conservation activities found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

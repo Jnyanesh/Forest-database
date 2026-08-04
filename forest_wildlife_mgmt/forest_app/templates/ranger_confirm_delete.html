@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-danger">Confirm Delete Ranger</h2>
+    <div class="alert alert-warning">
+        <p>Are you sure you want to delete the following ranger?</p>
+        <ul>
+            <li><strong>Name:</strong> {{ ranger.name }}</li>
+            <li><strong>ID:</strong> {{ ranger.ranger_id }}</li>
+            <li><strong>Phone Number:</strong> {{ ranger.phone_number }}</li>
+            <li><strong>Zone:</strong> {{ ranger.zone.name }}</li>
+        </ul>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <a href="{% url 'ranger_list' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger">Delete Ranger</button>
+    </form>
+</div>
+{% endblock %}

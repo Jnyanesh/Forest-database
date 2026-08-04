@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+    }
+
+    .dashboard-container {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 3rem;
+        border-radius: 15px;
+        margin-top: 50px;
+        box-shadow: 0 0 10px rgba(0, 100, 0, 0.3);
+    }
+
+    .dashboard-title {
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+    .card-title {
+        font-weight: bold;
+    }
+</style>
+
+<div class="container dashboard-container text-center">
+    <h1 class="dashboard-title mb-4">🌲 Forest & Wildlife Management Dashboard 🌳</h1>
+    <p class="lead mb-4">Navigate your responsibilities with nature's touch.</p>
+
+    <div class="row justify-content-center g-4">
+        <!-- Forest Zones -->
+        <div class="col-md-4">
+            <div class="card h-100 border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">🌳 Forest Zones</h5>
+                    <p class="card-text">View and manage forest zone locations.</p>
+                    <a href="{% url 'forestzone_home' %}" class="btn btn-outline-success">Explore</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rangers -->
+        <div class="col-md-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">🧍 Rangers</h5>
+                    <p class="card-text">Manage ranger assignments and contact info.</p>
+                    <a href="{% url 'ranger_list' %}" class="btn btn-outline-primary">View Rangers</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conservation Activities -->
+        <div class="col-md-4">
+            <div class="card h-100 border-warning">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">🛡️ Conservation Activities</h5>
+                    <p class="card-text">Oversee animal protection initiatives.</p>
+                    <a href="{% url 'conservation_activity_list' %}" class="btn btn-outline-warning">See Activities</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

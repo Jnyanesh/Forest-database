@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if zone %}Edit{% else %}Add{% endif %} Forest Zone</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div id="map" style="height: 400px;"></div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'forestzone_home' %}" class="btn btn-secondary mt-3">Back to forestzone</a>
+</form>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+ integrity="sha512-XQoYMqMTK8Lvdlx7rL3z6bKY+9e4JZ1t8uDn3ztEij95k51C0zFty0mD3DX4F3Zl5qbsM1YXKfuSpJUn7G6MXg=="
+ crossorigin=""></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+<script>
+    var map = L.map('map').setView([12.9716, 77.5946], 5); // default view (Bangalore)
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    function updateMarker(lat, lng) {
+        if (marker) {
+            marker.setLatLng([lat, lng]);
+        } else {
+            marker = L.marker([lat, lng]).addTo(map);
+        }
+
+        document.getElementById("id_latitude").value = lat;
+        document.getElementById("id_longitude").value = lng;
+    }
+
+    map.on('click', function(e) {
+        var lat = e.latlng.lat.toFixed(6);
+        var lng = e.latlng.lng.toFixed(6);
+        updateMarker(lat, lng);
+    });
+
+    // If editing existing data
+    {% if form.instance.latitude and form.instance.longitude %}
+        updateMarker({{ form.instance.latitude }}, {{ form.instance.longitude }});
+        map.setView([{{ form.instance.latitude }}, {{ form.instance.longitude }}], 8);
+    {% endif %}
+</script>
+{% endblock %}

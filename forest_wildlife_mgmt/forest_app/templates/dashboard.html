@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+    <h1 class="mb-4 text-success text-center">Forest & Wildlife Dashboard</h1>
+
+    <!-- Zone-wise Animal and Species Count -->
+    <div class="mb-5">
+        <h3 class="mb-3">Zone-wise Animal and Species Count</h3>
+        <canvas id="zoneChart" height="200"></canvas>
+    </div>
+
+    <!-- Species Distribution -->
+    <div class="mb-5">
+        <h3 class="mb-3">Species Distribution</h3>
+        <canvas id="speciesChart" height="200"></canvas>
+    </div>
+
+    <!-- Chart Scripts -->
+    <script>
+        // Zone-wise Animal and Species Count Chart
+        const zoneData = {{ zone_data|safe }};
+        const zoneCtx = document.getElementById('zoneChart');
+
+        if (zoneData && zoneData.length > 0) {
+            new Chart(zoneCtx, {
+                type: 'bar',
+                data: {
+                    labels: zoneData.map(z => z.name),
+                    datasets: [
+                        {
+                            label: 'Total Animals',
+                            data: zoneData.map(z => z.animal_count),
+                            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Distinct Species',
+                            data: zoneData.map(z => z.species_count),
+                            backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                            borderColor: 'rgba(255, 159, 64, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            precision: 0,
+                            title: {
+                                display: true,
+                                text: 'Count'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Forest Zones'
+                            },
+                            stacked: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script>
+        // Species Distribution Pie Chart
+        const speciesData = {{ species_data|safe }};
+        const speciesCtx = document.getElementById('speciesChart');
+
+        new Chart(speciesCtx, {
+            type: 'pie',
+            data: {
+                labels: speciesData.map(s => s.species),
+                datasets: [{
+                    data: speciesData.map(s => s.count),
+                    backgroundColor: [
+                        '#4caf50', '#2196f3', '#ff9800', '#e91e63', '#9c27b0',
+                        '#3f51b5', '#009688', '#cddc39', '#ffc107', '#795548'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+    </script>
+
+    <!-- Back Button -->
+    <div class="text-center">
+        <a href="{% url 'main_home' %}" class="btn btn-secondary mt-4">Back to Home</a>
+    </div>
+</body>
+</html>

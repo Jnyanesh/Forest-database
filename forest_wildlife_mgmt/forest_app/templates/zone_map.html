@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forest Zones Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        #zone-select {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Forest Zones</h2>
+    
+    <label for="zone-select">Search and Zoom to Forest Zone:</label>
+    <select id="zone-select">
+        <option value="">-- Select a Forest Zone --</option>
+        {% for zone in zones %}
+            {% if zone.latitude and zone.longitude %}
+                <option value="{{ zone.latitude }},{{ zone.longitude }}">{{ zone.name }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
+    
+    <div id="map"></div>
+    
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([20.5937, 78.9629], 5); // Default view: India
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        
+        // Store markers with their coordinates as keys
+        const markers = {};
+        
+        {% for zone in zones %}
+            {% if zone.latitude and zone.longitude %}
+                // Create the marker
+                const marker_{{ forloop.counter }} = L.marker([{{ zone.latitude }}, {{ zone.longitude }}])
+                    .addTo(map)
+                    .bindPopup("<strong>{{ zone.name }}</strong><br>{{ zone.description }}");
+                
+                // Store marker reference with coordinates as key
+                markers["{{ zone.latitude }},{{ zone.longitude }}"] = marker_{{ forloop.counter }};
+            {% endif %}
+        {% endfor %}
+        
+        // Handle dropdown selection
+        document.getElementById("zone-select").addEventListener("change", function() {
+            const coordsString = this.value;
+            
+            if (coordsString) {
+                const [lat, lng] = coordsString.split(",").map(parseFloat);
+                
+                // Zoom to the selected location
+                map.setView([lat, lng], 10);
+                
+                // Open the popup for the selected marker
+                if (markers[coordsString]) {
+                    markers[coordsString].openPopup();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

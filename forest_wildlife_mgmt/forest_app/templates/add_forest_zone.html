@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">{% if form.instance.pk %}Edit{% else %}Add{% endif %} Forest Zone</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="id_name" class="form-label">Zone Name</label>
+        {{ form.name }}
+    </div>
+    <div class="mb-3">
+        <label for="id_latitude" class="form-label">Latitude</label>
+        {{ form.latitude }}
+    </div>
+    <div class="mb-3">
+        <label for="id_longitude" class="form-label">Longitude</label>
+        {{ form.longitude }}
+    </div>
+
+    <div id="map" style="height: 400px;" class="mb-4"></div>
+
+    <button type="submit" class="btn btn-primary">Save Zone</button>
+    <a href="{% url 'forestzone_home' %}" class="btn btn-secondary mt-3">Back to forestzone/a>
+</form>
+
+<script>
+    var map = L.map('map').setView([12.9716, 77.5946], 5); // Default center
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    function updateMarker(lat, lng) {
+        if (marker) {
+            marker.setLatLng([lat, lng]);
+        } else {
+            marker = L.marker([lat, lng]).addTo(map);
+        }
+
+        document.getElementById("id_latitude").value = lat;
+        document.getElementById("id_longitude").value = lng;
+    }
+
+    map.on('click', function(e) {
+        var lat = e.latlng.lat.toFixed(6);
+        var lng = e.latlng.lng.toFixed(6);
+        updateMarker(lat, lng);
+    });
+
+    // Pre-fill if editing
+    {% if form.instance.latitude and form.instance.longitude %}
+        const lat = {{ form.instance.latitude|floatformat:"6" }};
+        const lng = {{ form.instance.longitude|floatformat:"6" }};
+        updateMarker(lat, lng);
+        map.setView([lat, lng], 8);
+    {% endif %}
+</script>
+{% endblock %}

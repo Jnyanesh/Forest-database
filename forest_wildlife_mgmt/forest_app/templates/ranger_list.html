@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Rangers</h2>
+    <a href="{% url 'ranger_add' %}" class="btn btn-success mb-3">Add Ranger</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Ranger ID</th>
+                <th>Phone Number</th>
+                <th>Zone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ranger in rangers %}
+            <tr>
+                <td>{{ ranger.name }}</td>
+                <td>{{ ranger.ranger_id }}</td>
+                <td>{{ ranger.phone_number }}</td>
+                <td>{{ ranger.zone.name }}</td>
+                <td>
+                    <a href="{% url 'ranger_edit' ranger.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'ranger_delete' ranger.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No rangers found.</td></tr>
+            {% endfor %}
+            <a href="{% url 'main_home' %}" class="btn btn-secondary">Back to Home</a>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

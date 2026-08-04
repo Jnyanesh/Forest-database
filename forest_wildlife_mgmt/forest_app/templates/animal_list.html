@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Animals List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-5">
+    <!-- Flash Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Animals</h1>
+        <a href="{% url 'animal_add' %}" class="btn btn-success">+ Add Animal</a>
+        <a href="{% url 'export_animals_csv' %}" class="btn btn-success mb-3">Export as CSV</a>
+        <a href="{% url 'export_animals_pdf' %}" class="btn btn-danger mb-3">Export as PDF</a>
+        <a href="{% url 'import_animals' %}" class="btn btn-primary">Import CSV</a>
+    </div>
+
+    <!-- Search Bar -->
+    <form method="get" class="input-group mb-4">
+        <input type="text" name="q" placeholder="Search by name, species, status" value="{{ query|default:'' }}" class="form-control" />
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="{% url 'animal_list' %}" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <!-- Animal Table -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Zone</th>
+                <th>Conservation Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for animal in animals %}
+                <tr>
+                    <td>{{ animal.name }}</td>
+                    <td>{{ animal.species }}</td>
+                    <td>{{ animal.zone.name }}</td>
+                    <td>{{ animal.conservation_status }}</td>
+                    <td>
+                        <a href="{% url 'animal_detail' animal.pk %}" class="btn btn-info btn-sm">View</a>
+                        <a href="{% url 'animal_edit' animal.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'animal_delete' animal.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No animals found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'forestzone_home' %}" class="btn btn-secondary mt-3">Back to forestzone</a>
+</body>
+</html>
